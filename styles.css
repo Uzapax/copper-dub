@@ -2779,3 +2779,177 @@ body.theme-copper .rawg-result-card {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   VERTICAL GAME ROULETTE (Барабан случайной игры для стрима)
+   ========================================================================== */
+
+.games-header-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.roulette-modal-window {
+  max-width: 520px;
+  padding: 28px 24px;
+}
+
+.roulette-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.roulette-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  background: rgba(234, 88, 12, 0.14);
+  border: 1px solid rgba(234, 88, 12, 0.35);
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+
+.roulette-heading {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.roulette-reel-viewport {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid var(--border-color);
+  background: rgba(0, 0, 0, 0.32);
+  padding: 0 12px;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
+}
+
+.roulette-pointer-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 92px;
+  transform: translateY(-50%);
+  border-top: 2px solid var(--primary);
+  border-bottom: 2px solid var(--primary);
+  background: rgba(234, 88, 12, 0.08);
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.pointer-arrow {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 900;
+  text-shadow: 0 0 8px rgba(234, 88, 12, 0.7);
+}
+
+.roulette-reel-track {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  will-change: transform;
+}
+
+.roulette-reel-item {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  text-align: left;
+  flex-shrink: 0;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.roulette-reel-item.is-winner {
+  border-color: #10B981;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
+  transform: scale(1.02);
+}
+
+.roulette-reel-thumb {
+  width: 54px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.roulette-reel-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.roulette-reel-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roulette-reel-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roulette-status-msg {
+  font-size: 0.85rem;
+  color: #10B981;
+  min-height: 20px;
+}
+
+.roulette-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+/* White theme overrides for Roulette */
+body.theme-white .roulette-reel-viewport,
+body.theme-copper .roulette-reel-viewport {
+  background: #F3F4F6;
+}
+
+body.theme-white .roulette-reel-item,
+body.theme-copper .roulette-reel-item {
+  background: #FFFFFF;
+}
+
+body.theme-white .roulette-heading,
+body.theme-copper .roulette-heading,
+body.theme-white .roulette-reel-title,
+body.theme-copper .roulette-reel-title {
+  color: #111827;
+}
