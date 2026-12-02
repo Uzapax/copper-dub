@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="./logo.png">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=4.0">
+  <link rel="stylesheet" href="./styles.css?v=4.1">
 </head>
 <body class="tma-body">
 
@@ -125,9 +125,24 @@
         </div>
 
         <div class="games-admin-body">
-          <!-- Add new game form -->
+          <!-- RAWG Auto-Search -->
+          <div class="games-rawg-search-box">
+            <div class="games-add-title">🔍 Быстрый поиск игры (подтянет точное название и постер)</div>
+            <div class="games-rawg-input-row">
+              <input type="text" id="rawg-search-input" placeholder="Начните вводить название (например: bloodborne, silent hill, cyberpunk)..." autocomplete="off">
+              <select id="rawg-default-status" title="С каким статусом добавлять">
+                <option value="В планах">⏳ В планах</option>
+                <option value="Прохожу">🎮 Прохожу</option>
+                <option value="Пройдено">✅ Пройдено</option>
+              </select>
+              <button type="button" id="btn-rawg-search" class="btn btn-primary btn-sm">Найти</button>
+            </div>
+            <div class="games-rawg-results" id="rawg-search-results"></div>
+          </div>
+
+          <!-- Add new game form (manual) -->
           <form id="games-add-form" class="games-add-form">
-            <div class="games-add-title">➕ Добавить новую игру в список</div>
+            <div class="games-add-title">✏️ Или добавить вручную</div>
             <div class="games-add-grid">
               <input type="text" id="new-game-title" placeholder="Название игры (например: Silent Hill 2)" required>
               <input type="url" id="new-game-poster" placeholder="Ссылка на постер или страницу игры в Steam (store.steampowered.com/app/...)">
@@ -161,6 +176,6 @@
   </footer>
 
   <!-- Games Logic -->
-  <script src="./games.js?v=4.0"></script>
+  <script src="./games.js?v=4.1"></script>
 </body>
 </html>
