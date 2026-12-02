@@ -295,6 +295,51 @@ function deleteGame(idx) {
   }
 }
 
+async function commitGamesJsonToGitHub(token, commitMessage = 'Games Wishlist: Update games.json') {
+  const contentStr = JSON.stringify(allGames, null, 2);
+  const bytes = new TextEncoder().encode(contentStr);
+  let binary = '';
+  for (let i = 0; i < bytes.byteLength; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  const contentB64 = btoa(binary);
+
+  const getUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/games.json`;
+  const checkRes = await fetch(getUrl, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github+json'
+    }
+  });
+
+  let sha = null;
+  if (checkRes.ok) {
+    const existing = await checkRes.json();
+    sha = existing.sha;
+  }
+
+  const payload = {
+    message: commitMessage,
+    content: contentB64
+  };
+  if (sha) payload.sha = sha;
+
+  const putRes = await fetch(getUrl, {
+    method: 'PUT',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(payload)
+  });
+
+  if (!putRes.ok) {
+    const errData = await putRes.json().catch(() => ({}));
+    throw new Error(errData.message || 'Ошибка при публикации (проверьте токен)');
+  }
+}
+
 async function publishGamesToGitHub() {
   const token = getGitHubToken();
   if (!token) {
@@ -307,55 +352,168 @@ async function publishGamesToGitHub() {
   btn.disabled = true;
 
   try {
-    const contentStr = JSON.stringify(allGames, null, 2);
-    const bytes = new TextEncoder().encode(contentStr);
-    let binary = '';
-    for (let i = 0; i < bytes.byteLength; i++) {
-      binary += String.fromCharCode(bytes[i]);
-    }
-    const contentB64 = btoa(binary);
-
-    const getUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/games.json`;
-    const checkRes = await fetch(getUrl, {
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Accept': 'application/vnd.github+json'
-      }
-    });
-
-    let sha = null;
-    if (checkRes.ok) {
-      const existing = await checkRes.json();
-      sha = existing.sha;
-    }
-
-    const payload = {
-      message: 'Games Wishlist: Update games.json',
-      content: contentB64
-    };
-    if (sha) payload.sha = sha;
-
-    const putRes = await fetch(getUrl, {
-      method: 'PUT',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Accept': 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
-
-    if (putRes.ok) {
-      alert('🚀 Вишлист игр опубликован на GitHub!\nСайт обновится в течение 15–30 секунд.');
-    } else {
-      const errData = await putRes.json().catch(() => ({}));
-      alert('Ошибка при публикации: ' + (errData.message || 'Проверьте токен'));
-    }
+    await commitGamesJsonToGitHub(token, 'Games Wishlist: Update games.json');
+    alert('🚀 Вишлист игр опубликован на GitHub!\nСайт обновится в течение 15–30 секунд.');
   } catch (err) {
-    alert('Сетевая ошибка: ' + err.message);
+    alert('Ошибка: ' + err.message);
   } finally {
     btn.textContent = '💾 Опубликовать на GitHub';
     btn.disabled = false;
+  }
+}
+
+// --- VERTICAL ROULETTE RANDOMIZER ---
+let rouletteWinner = null;
+let rouletteSpinning = false;
+const ROULETTE_ITEM_HEIGHT = 96; // px (88px card + 8px gap)
+
+function openRouletteModal() {
+  const candidates = allGames.filter(g => g.status === 'В планах');
+  if (candidates.length === 0) {
+    alert('Нет игр со статусом «⏳ В планах»! Добавьте новые игры или поменяйте статус.');
+    return;
+  }
+
+  const modal = document.getElementById('game-roulette-modal');
+  modal.classList.add('active');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  spinGameRoulette();
+}
+
+function closeRouletteModal() {
+  const modal = document.getElementById('game-roulette-modal');
+  if (!modal) return;
+  modal.classList.remove('active');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function spinGameRoulette() {
+  if (rouletteSpinning) return;
+  const candidates = allGames.filter(g => g.status === 'В планах');
+  if (candidates.length === 0) return;
+
+  rouletteSpinning = true;
+  rouletteWinner = null;
+
+  const heading = document.getElementById('roulette-heading');
+  const statusMsg = document.getElementById('roulette-status-msg');
+  const btnAccept = document.getElementById('btn-roulette-accept');
+  const btnRespin = document.getElementById('btn-roulette-respin');
+  const track = document.getElementById('roulette-reel-track');
+
+  if (heading) heading.textContent = 'Крутим барабан...';
+  if (statusMsg) statusMsg.textContent = '';
+  if (btnAccept) btnAccept.style.display = 'none';
+  if (btnRespin) btnRespin.disabled = true;
+
+  // Pick winner uniformly at random
+  const winnerIdx = Math.floor(Math.random() * candidates.length);
+  const winner = candidates[winnerIdx];
+  rouletteWinner = winner;
+
+  // Build reel of 36 items, placing winner at index 30
+  const TOTAL_SLOTS = 36;
+  const WINNER_SLOT = 30;
+  const reelItems = [];
+  for (let i = 0; i < TOTAL_SLOTS; i++) {
+    if (i === WINNER_SLOT) {
+      reelItems.push(winner);
+    } else {
+      reelItems.push(candidates[Math.floor(Math.random() * candidates.length)]);
+    }
+  }
+
+  track.style.transition = 'none';
+  track.style.transform = 'translateY(0px)';
+
+  track.innerHTML = reelItems.map((g, i) => {
+    const poster = g.poster_url || 'https://via.placeholder.com/120x80?text=No+Art';
+    return `
+      <div class="roulette-reel-item" data-slot="${i}">
+        <img src="${poster}" alt="" class="roulette-reel-thumb" onerror="this.src='https://via.placeholder.com/120x80?text=No+Art'">
+        <div class="roulette-reel-info">
+          <div class="roulette-reel-title">${escapeHtml(g.title)}</div>
+          ${g.note ? `<div class="roulette-reel-note">${escapeHtml(g.note)}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Viewport height = 280px -> center is at 140px. Card height is 88px (center at 44px).
+  // Target Y so WINNER_SLOT center aligns with viewport center (140px):
+  const viewportCenter = 140;
+  const cardCenter = 44;
+  const jitter = Math.floor(Math.random() * 16) - 8; // small natural offset inside card
+  const targetY = -(WINNER_SLOT * ROULETTE_ITEM_HEIGHT - (viewportCenter - cardCenter) + jitter);
+
+  // Trigger CSS transition on next animation frame
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      track.style.transition = 'transform 3.4s cubic-bezier(0.12, 0.85, 0.18, 1)';
+      track.style.transform = `translateY(${targetY}px)`;
+    });
+  });
+
+  setTimeout(() => {
+    rouletteSpinning = false;
+    if (btnRespin) btnRespin.disabled = false;
+
+    const winCard = track.querySelector(`.roulette-reel-item[data-slot="${WINNER_SLOT}"]`);
+    if (winCard) winCard.classList.add('is-winner');
+
+    if (heading) heading.textContent = `🎉 Выпало: ${winner.title}!`;
+
+    if (isUserAdminAuthorized()) {
+      if (btnAccept) {
+        btnAccept.style.display = 'inline-flex';
+        btnAccept.disabled = false;
+        btnAccept.textContent = '🎮 Играем! (В процессе + сохранить)';
+      }
+    } else {
+      if (statusMsg) {
+        statusMsg.textContent = 'Авторизуйтесь в админке, чтобы сразу отметить игру «В процессе» на сайте.';
+      }
+    }
+  }, 3550);
+}
+
+async function confirmRouletteWinner() {
+  if (!rouletteWinner) return;
+  const token = getGitHubToken();
+  if (!token) {
+    alert('Войдите в админку по GitHub-токену, чтобы сохранить статус в базу.');
+    return;
+  }
+
+  const btnAccept = document.getElementById('btn-roulette-accept');
+  const statusMsg = document.getElementById('roulette-status-msg');
+  if (btnAccept) {
+    btnAccept.disabled = true;
+    btnAccept.textContent = '⏳ Сохраняю в базу...';
+  }
+
+  rouletteWinner.status = 'Прохожу';
+  updateGamesStats();
+  renderGamesGrid();
+  if (gamesAdminList) renderGamesAdminList();
+
+  try {
+    await commitGamesJsonToGitHub(token, `Roulette: Set '${rouletteWinner.title}' to Прохожу`);
+    if (btnAccept) btnAccept.style.display = 'none';
+    if (statusMsg) {
+      statusMsg.innerHTML = `✅ Игра <b>${escapeHtml(rouletteWinner.title)}</b> отмечена как «🎮 Прохожу» и сохранена в базу на GitHub!`;
+    }
+  } catch (err) {
+    if (btnAccept) {
+      btnAccept.disabled = false;
+      btnAccept.textContent = '🎮 Играем! (В процессе + сохранить)';
+    }
+    if (statusMsg) {
+      statusMsg.textContent = '❌ Ошибка сохранения на GitHub: ' + err.message;
+    }
   }
 }
 
@@ -524,6 +682,19 @@ function setupGamesEventListeners() {
   document.getElementById('games-admin-close-x').addEventListener('click', closeGamesAdminModal);
   document.getElementById('games-admin-close-backdrop').addEventListener('click', closeGamesAdminModal);
 
+  const btnRoulette = document.getElementById('btn-open-roulette');
+  if (btnRoulette) btnRoulette.addEventListener('click', openRouletteModal);
+
+  const btnRouletteCloseX = document.getElementById('roulette-close-x');
+  const btnRouletteBackdrop = document.getElementById('roulette-close-backdrop');
+  if (btnRouletteCloseX) btnRouletteCloseX.addEventListener('click', closeRouletteModal);
+  if (btnRouletteBackdrop) btnRouletteBackdrop.addEventListener('click', closeRouletteModal);
+
+  const btnRespin = document.getElementById('btn-roulette-respin');
+  const btnAccept = document.getElementById('btn-roulette-accept');
+  if (btnRespin) btnRespin.addEventListener('click', spinGameRoulette);
+  if (btnAccept) btnAccept.addEventListener('click', confirmRouletteWinner);
+
   document.getElementById('btn-games-save-github').addEventListener('click', publishGamesToGitHub);
   document.getElementById('btn-games-logout').addEventListener('click', logoutGamesAdmin);
 
@@ -541,6 +712,7 @@ function setupGamesEventListeners() {
     }
     if (e.key === 'Escape') {
       closeGamesAdminModal();
+      closeRouletteModal();
     }
   });
 
