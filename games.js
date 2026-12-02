@@ -359,8 +359,119 @@ async function publishGamesToGitHub() {
   }
 }
 
+// --- RAWG GAME SEARCH ---
+const RAWG_API_KEY = "f922d5480ef34f1f9d161727d2ee5cab";
+let rawgSearchResults = [];
+let rawgDebounceTimer = null;
+
+function optimizeRawgImage(url) {
+  if (!url) return '';
+  return url.replace('https://media.rawg.io/media/', 'https://media.rawg.io/media/resize/640/-/');
+}
+
+async function searchGamesViaRawg(query) {
+  const resultsEl = document.getElementById('rawg-search-results');
+  if (!resultsEl) return;
+
+  const q = (query || '').trim();
+  if (q.length < 2) {
+    resultsEl.innerHTML = '';
+    rawgSearchResults = [];
+    return;
+  }
+
+  resultsEl.innerHTML = `<div class="rawg-loading">⏳ Ищем «${escapeHtml(q)}»...</div>`;
+
+  try {
+    const url = `https://api.rawg.io/api/games?key=${RAWG_API_KEY}&search=${encodeURIComponent(q)}&page_size=6`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    rawgSearchResults = data.results || [];
+
+    if (rawgSearchResults.length === 0) {
+      resultsEl.innerHTML = `<div class="rawg-empty">Ничего не найдено по запросу «${escapeHtml(q)}». Попробуйте написать на английском!</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = rawgSearchResults.map((g, idx) => {
+      const thumb = optimizeRawgImage(g.background_image) || 'https://via.placeholder.com/120x80?text=No+Art';
+      const year = g.released ? g.released.slice(0, 4) : '';
+      const platforms = (g.parent_platforms || []).map(p => p.platform.name).slice(0, 3).join(', ');
+      const meta = [year, platforms].filter(Boolean).join(' • ');
+      const alreadyAdded = allGames.some(existing => existing.title.toLowerCase() === g.name.toLowerCase());
+
+      return `
+        <div class="rawg-result-card">
+          <img src="${thumb}" alt="${escapeHtml(g.name)}" class="rawg-result-thumb" loading="lazy">
+          <div class="rawg-result-info">
+            <div class="rawg-result-title">${escapeHtml(g.name)}</div>
+            <div class="rawg-result-meta">${escapeHtml(meta || 'Игра')}</div>
+          </div>
+          <button type="button" class="btn btn-sm ${alreadyAdded ? 'btn-secondary' : 'btn-primary'}" onclick="addGameFromRawg(${idx}, this)">
+            ${alreadyAdded ? '✓ Уже в списке' : '➕ Добавить'}
+          </button>
+        </div>
+      `;
+    }).join('');
+  } catch (err) {
+    console.error('RAWG search error:', err);
+    resultsEl.innerHTML = `<div class="rawg-empty">Ошибка поиска RAWG: ${escapeHtml(err.message)}</div>`;
+  }
+}
+
+function addGameFromRawg(idx, btnEl) {
+  const g = rawgSearchResults[idx];
+  if (!g) return;
+
+  const statusSel = document.getElementById('rawg-default-status');
+  const chosenStatus = statusSel ? statusSel.value : 'В планах';
+  const newId = allGames.reduce((max, item) => (item.id > max ? item.id : max), 0) + 1;
+
+  allGames.unshift({
+    id: newId,
+    title: g.name,
+    status: chosenStatus,
+    poster_url: optimizeRawgImage(g.background_image),
+    note: ''
+  });
+
+  updateGamesStats();
+  renderGamesGrid();
+  renderGamesAdminList();
+
+  if (btnEl) {
+    btnEl.textContent = '✓ Добавлено!';
+    btnEl.classList.remove('btn-primary');
+    btnEl.classList.add('btn-secondary');
+  }
+}
+
 // --- EVENT LISTENERS ---
 function setupGamesEventListeners() {
+  const rawgInput = document.getElementById('rawg-search-input');
+  const rawgBtn = document.getElementById('btn-rawg-search');
+  if (rawgInput) {
+    rawgInput.addEventListener('input', () => {
+      clearTimeout(rawgDebounceTimer);
+      rawgDebounceTimer = setTimeout(() => {
+        searchGamesViaRawg(rawgInput.value);
+      }, 420);
+    });
+    rawgInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        clearTimeout(rawgDebounceTimer);
+        searchGamesViaRawg(rawgInput.value);
+      }
+    });
+  }
+  if (rawgBtn && rawgInput) {
+    rawgBtn.addEventListener('click', () => {
+      clearTimeout(rawgDebounceTimer);
+      searchGamesViaRawg(rawgInput.value);
+    });
+  }
   filterPills.forEach(pill => {
     pill.addEventListener('click', () => {
       filterPills.forEach(p => p.classList.remove('active'));
