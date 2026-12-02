@@ -1,23 +1,905 @@
 [
   {
     "id": 1,
-    "title": "Elden Ring",
+    "title": "Portal 2",
     "status": "Пройдено",
-    "poster_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg",
-    "note": "Пример игры (можно удалить или изменить в админке)"
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/2ba/2bac0e87cf45e5b508f227d281c9252a.jpg",
+    "note": ""
   },
   {
     "id": 2,
-    "title": "Resident Evil 4",
-    "status": "Прохожу",
-    "poster_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/library_600x900.jpg",
+    "title": "Эдна и Харви: Взрыв мозга",
+    "status": "Пройдено",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/b06/b066f5358cae814ba11a68895e38acff_vODaQbn.jpg",
     "note": ""
   },
   {
     "id": 3,
+    "title": "Эдна и Харви: Новые глаза Харви",
+    "status": "Пройдено",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/a8b/a8be747402ff458ca85fcca3038cd21c_8t0MBsj.jpg",
+    "note": ""
+  },
+  {
+    "id": 4,
+    "title": "Assassin's Creed",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/0bc/0bcc108295a244b488d5c25f7d867220.jpg",
+    "note": "Оригинал про Альтаира"
+  },
+  {
+    "id": 5,
+    "title": "Assassin's Creed II",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/1be/1bed7fae69d1004c09dfe1101d5a3a94.jpg",
+    "note": "Начало истории Эцио"
+  },
+  {
+    "id": 6,
+    "title": "Assassin's Creed Brotherhood",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/116/116b93c6876a361a96b2eee3ee58ab13.jpg",
+    "note": "История в Риме"
+  },
+  {
+    "id": 7,
+    "title": "Assassin's Creed Revelations",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/193/19390fa5e75e9048b22c9a736cf9992f.jpg",
+    "note": "Финал истории Эцио"
+  },
+  {
+    "id": 8,
+    "title": "Assassin's Creed III",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/275/2759da6fcaa8f81f21800926168c85f6.jpg",
+    "note": "Сага Дезмонда и Коннор"
+  },
+  {
+    "id": 9,
+    "title": "Bloxorz",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/8d4/8d407a0d7ea0fa86a013215a965a3e97_NY1EIrH.jpg",
+    "note": "Головоломка про кирпич"
+  },
+  {
+    "id": 10,
+    "title": "Chasm (2003)",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/440/44033fc85538bdc53498d10cca25079d.jpg",
+    "note": "Квест про бобра-инженера"
+  },
+  {
+    "id": 11,
+    "title": "Снежные загадки",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/afe/afe049055410c30981f4dc61be9fc238.jpg",
+    "note": "Легендарная мозаика со Снежком"
+  },
+  {
+    "id": 12,
+    "title": "Crayon Physics Deluxe",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/46c/46c7913691660c39c265fb2dc2b73f7d.jpg",
+    "note": ""
+  },
+  {
+    "id": 13,
+    "title": "Psi-Ops: The Mindgate Conspiracy",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/7e4/7e4850f6a11373d37f05ff6440caedf1.jpg",
+    "note": ""
+  },
+  {
+    "id": 14,
+    "title": "Samorost 1",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/2ba/2ba37c3516b73e4b67bb3c1a69bb6478.jpg",
+    "note": ""
+  },
+  {
+    "id": 15,
+    "title": "Samorost 2",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/246/24654e315cc125395170b88573d6f96a.jpg",
+    "note": ""
+  },
+  {
+    "id": 16,
+    "title": "Samorost 3",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/1a8/1a8c6a9df256e5c59682baaa02e7e18e.jpeg",
+    "note": ""
+  },
+  {
+    "id": 17,
+    "title": "KAGE: Shadow of the Ninja",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/4be/4be36ee4891a5f7eccd4db11319d8042.jpg",
+    "note": "Ремейк от Natsume (кооп)"
+  },
+  {
+    "id": 18,
+    "title": "Metal Gear Rising: Revengeance",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/8e6/8e699e91cf77c2060b6d515e2135b1b1.jpg",
+    "note": ""
+  },
+  {
+    "id": 19,
+    "title": "The Legend of Zelda: Twilight Princess",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/dd1/dd167cf8753db3748a975d61cc926e54.jpg",
+    "note": ""
+  },
+  {
+    "id": 20,
+    "title": "Commando Collection",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/330/330aa6caeb3b7bbf6eb4a99797fa2727.jpg",
+    "note": "Браузерные стрелялки в Steam"
+  },
+  {
+    "id": 21,
+    "title": "BioShock Infinite",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/fc1/fc1307a2774506b5bd65d7e8424664a7.jpg",
+    "note": ""
+  },
+  {
+    "id": 22,
+    "title": "Papers, Please",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/6d3/6d33014a4ed48a19c30a77ead5a0f62e.jpg",
+    "note": ""
+  },
+  {
+    "id": 23,
+    "title": "Transistor",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/d1f/d1f872a48286b6b751670817d5c1e1be.jpg",
+    "note": ""
+  },
+  {
+    "id": 24,
+    "title": "NieR:Automata",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/5a4/5a44112251d70a25291cc33757220fce.jpg",
+    "note": ""
+  },
+  {
+    "id": 25,
+    "title": "Armada Tanks 2",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/a2d/a2dd6decf0535183b7fbbdd8d067184f.jpg",
+    "note": "Фанатский мод на GameJolt"
+  },
+  {
+    "id": 26,
+    "title": "Tank-O-Box",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/eb8/eb8e029f9ca5c0df3c3089ec2eb55c35.jpg",
+    "note": "Танчики в стиле Alawar"
+  },
+  {
+    "id": 27,
+    "title": "Machinarium",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/8cd/8cd179c85bd3de8f79bef245b15075fb.jpg",
+    "note": ""
+  },
+  {
+    "id": 28,
+    "title": "Freddi Fish and the Case of the Missing Kelp Seeds",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/a4e/a4e877129374d82a8690f5ea3ff0f168.jpg",
+    "note": "Часть 1"
+  },
+  {
+    "id": 29,
+    "title": "Freddi Fish 2: The Case of the Haunted Schoolhouse",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/b0c/b0ce32f782fbaf34d608b95b614febc8.jpg",
+    "note": "Часть 2"
+  },
+  {
+    "id": 30,
+    "title": "Freddi Fish 3: The Case of the Stolen Conch Shell",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/40d/40d6b8632e048327e9b694bfb7df209d_746H9L8.jpg",
+    "note": "Часть 3"
+  },
+  {
+    "id": 31,
+    "title": "Freddi Fish 4: The Case of the Hogfish Rustlers of Briny Gulch",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/6b6/6b6d1ba209e9d16a45b22c7542cecd7b_bLSlA6X.jpg",
+    "note": "Часть 4"
+  },
+  {
+    "id": 32,
+    "title": "Freddi Fish 5: The Case of the Creature of Coral Cove",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/20c/20c0143d0a30b47e1101a4b083d1baca_S9fwFQN.jpg",
+    "note": "Часть 5"
+  },
+  {
+    "id": 33,
+    "title": "Veloren",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/bb2/bb2769b57dca916c0e1dea1afdcea4b3.jpg",
+    "note": "Open-source RPG похожая на Cube World"
+  },
+  {
+    "id": 34,
+    "title": "Turok: Dinosaur Hunter",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/61f/61f183e3d12c7846ed6bd3c027a9fa47.jpg",
+    "note": ""
+  },
+  {
+    "id": 35,
+    "title": "Turok 2: Seeds of Evil",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/4cf/4cf1e2b4cd701605225fb443d5e84f77.jpg",
+    "note": ""
+  },
+  {
+    "id": 36,
+    "title": "The Incredibles (2004)",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/695/695ad6673cd1f6489d3ad02f6e9002c3.jpg",
+    "note": ""
+  },
+  {
+    "id": 37,
+    "title": "Zombotron",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/3a8/3a865038cd8b1e04b388e8220890dd7d.jpg",
+    "note": "Steam версия"
+  },
+  {
+    "id": 38,
+    "title": "Hugo: Black Diamond Fever",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/ba5/ba5adff109c2e4a37107fee6015f6187.jpg",
+    "note": "Кузя: Тайна солнечных камней"
+  },
+  {
+    "id": 39,
+    "title": "Trine Enchanted Edition",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/e0f/e0f05a97ff926acf4c8f43e0849b6832.jpg",
+    "note": ""
+  },
+  {
+    "id": 40,
+    "title": "Trine 2: Complete Story",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/ad7/ad77db1b21a65dcce85e7d05a1a1c3f9.jpg",
+    "note": ""
+  },
+  {
+    "id": 41,
+    "title": "Trine 3: The Artifacts of Power",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/0fb/0fbd117f2417089f4527eeb05f7dca87.jpg",
+    "note": ""
+  },
+  {
+    "id": 42,
+    "title": "Trine 4: The Nightmare Prince",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/b2a/b2acbc0c913c91f8d0cd37b8cea09df5.jpg",
+    "note": ""
+  },
+  {
+    "id": 43,
+    "title": "Trine 5: A Clockwork Conspiracy",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/d15/d15d9aabb5b8d0479f351ef530a266f3.jpg",
+    "note": ""
+  },
+  {
+    "id": 44,
+    "title": "Saints Row",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/624/6241f3e7fefc1948c4b5cf038f0ecf6c.jpg",
+    "note": ""
+  },
+  {
+    "id": 45,
+    "title": "Saints Row 2",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/10d/10d19e52e5e8415d16a4d344fe711874.jpg",
+    "note": ""
+  },
+  {
+    "id": 46,
     "title": "Hollow Knight",
     "status": "В планах",
-    "poster_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/library_600x900.jpg",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/4cf/4cfc6b7f1850590a4634b08bfab308ab.jpg",
+    "note": ""
+  },
+  {
+    "id": 47,
+    "title": "Hollow Knight: Silksong",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/27c/27cd8b7dead05a870f8a514a9a1915ad.jpg",
+    "note": ""
+  },
+  {
+    "id": 48,
+    "title": "New Super Mario Bros. U",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/5f7/5f74872bea96cb395a0514bbe54e7b5a.jpg",
+    "note": "Wii U / Switch"
+  },
+  {
+    "id": 49,
+    "title": "Grand Theft Auto III",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/5fa/5fae5fec3c943179e09da67a4427d68f.jpg",
+    "note": ""
+  },
+  {
+    "id": 50,
+    "title": "Grand Theft Auto: Vice City",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/13a/13a528ac9cf48bbb6be5d35fe029336d.jpg",
+    "note": ""
+  },
+  {
+    "id": 51,
+    "title": "Grand Theft Auto: San Andreas",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/960/960b601d9541cec776c5fa42a00bf6c4.jpg",
+    "note": ""
+  },
+  {
+    "id": 52,
+    "title": "Grand Theft Auto IV",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/4a0/4a0a1316102366260e6f38fd2a9cfdce.jpg",
+    "note": "С эпизодами"
+  },
+  {
+    "id": 53,
+    "title": "Grand Theft Auto V",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/20a/20aa03a10cda45239fe22d035c0ebe64.jpg",
+    "note": ""
+  },
+  {
+    "id": 54,
+    "title": "Far Cry 3",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/15c/15c95a4915f88a3e89c821526afe05fc.jpg",
+    "note": ""
+  },
+  {
+    "id": 55,
+    "title": "Magicka",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/c7a/c7a71a0531a9518236d99d0d60abe447.jpg",
+    "note": ""
+  },
+  {
+    "id": 56,
+    "title": "Magicka: Vietnam",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/70f/70fd38d598ede2fbf21087f5f8f6f1fa.jpg",
+    "note": ""
+  },
+  {
+    "id": 57,
+    "title": "Magicka 2",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/516/516c6bfe36ddb498d860f68927448a75.jpg",
+    "note": ""
+  },
+  {
+    "id": 58,
+    "title": "Battletoads & Double Dragon (NES)",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/5d9/5d964c81ef84a680319ae3860ebe8463.jpg",
+    "note": "NES"
+  },
+  {
+    "id": 59,
+    "title": "Battletoads & Double Dragon (Sega Genesis)",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/5d9/5d964c81ef84a680319ae3860ebe8463.jpg",
+    "note": "Sega Genesis"
+  },
+  {
+    "id": 60,
+    "title": "Ori and the Blind Forest",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/f8c/f8c6a262ead4c16b47e1219310210eb3.jpg",
+    "note": ""
+  },
+  {
+    "id": 61,
+    "title": "Ori and the Will of the Wisps",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/718/71891d2484a592d871e91dc826707e1c.jpg",
+    "note": ""
+  },
+  {
+    "id": 62,
+    "title": "Half-Life",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/6c5/6c55e22185876626881b76c11922b073.jpg",
+    "note": ""
+  },
+  {
+    "id": 63,
+    "title": "Half-Life: Opposing Force",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/110/1106ebafac87cc573161f1f4f16e84cf.jpeg",
+    "note": ""
+  },
+  {
+    "id": 64,
+    "title": "Half-Life: Blue Shift",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/4cb/4cb463b5588adc672124fb041f09e91c.jpg",
+    "note": ""
+  },
+  {
+    "id": 65,
+    "title": "Half-Life 2",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/b8c/b8c243eaa0fbac8115e0cdccac3f91dc.jpg",
+    "note": ""
+  },
+  {
+    "id": 66,
+    "title": "Half-Life 2: Episode One",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/7a2/7a2500ee8b2c0e1ff268bb4479463dea.jpg",
+    "note": ""
+  },
+  {
+    "id": 67,
+    "title": "Half-Life 2: Episode Two",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/198/1988a337305e008b41d7f536ce9b73f6.jpg",
+    "note": ""
+  },
+  {
+    "id": 68,
+    "title": "Plants vs. Zombies",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/590/590aa45fbab8d43b57f93dd60027af7f.jpg",
+    "note": ""
+  },
+  {
+    "id": 69,
+    "title": "Unreal (1998)",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/8b5/8b591049784d961016852873bdcb5b2d.jpg",
+    "note": ""
+  },
+  {
+    "id": 70,
+    "title": "Unreal Mission Pack: Return to Na Pali",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/f57/f578899ecd743f8942dae24617b0d408.jpg",
+    "note": ""
+  },
+  {
+    "id": 71,
+    "title": "Unreal II: The Awakening",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/6d7/6d73822d481dd302f7a105882f3bf520.jpg",
+    "note": ""
+  },
+  {
+    "id": 72,
+    "title": "Unreal Tournament (1999)",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/dbd/dbd43988f23859529e1a8c600c6a7e24.jpg",
+    "note": ""
+  },
+  {
+    "id": 73,
+    "title": "Unreal Tournament 2003",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/3e8/3e8a4f80ff655c0321f34a064095d1e3.jpg",
+    "note": ""
+  },
+  {
+    "id": 74,
+    "title": "Unreal Tournament 2004",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/59c/59ccb40e955d56d3d4d0656dd93b132c.jpg",
+    "note": ""
+  },
+  {
+    "id": 75,
+    "title": "Unreal Tournament 3",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/9e3/9e3f90e9d012bbf3f6bfa91be67d7572.jpg",
+    "note": ""
+  },
+  {
+    "id": 76,
+    "title": "Castlevania: Bloodlines",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/ffb/ffb20e5a56e138ca17c45ef134f29092.jpg",
+    "note": "Sega Genesis"
+  },
+  {
+    "id": 77,
+    "title": "The Lion King",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/bb1/bb182c89b9d4e19b41e5d0f81caa0f42.jpg",
+    "note": "Sega Genesis"
+  },
+  {
+    "id": 78,
+    "title": "Shapez Industries",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/b5b/b5bffc6e51615e9347e35e7d2e7bb23b.jpg",
+    "note": ""
+  },
+  {
+    "id": 79,
+    "title": "Spider-Man and Venom: Maximum Carnage",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/5b2/5b207fd38233c2c0cab1f5c8c472a08a.jpg",
+    "note": "Sega Genesis"
+  },
+  {
+    "id": 80,
+    "title": "Sonic CD",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/f80/f8088fd37ab6e56ab935885444a0cd4b.jpg",
+    "note": "Sega CD"
+  },
+  {
+    "id": 81,
+    "title": "Sonic the Hedgehog",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/373/373a9a1f664de6e4c31f08644729e2db.jpg",
+    "note": "Sega Genesis"
+  },
+  {
+    "id": 82,
+    "title": "Sonic the Hedgehog 2",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/2c3/2c3363eb1ae202b9e4e7520d3f14ab2e.jpg",
+    "note": "Sega Genesis"
+  },
+  {
+    "id": 83,
+    "title": "Sonic the Hedgehog 3",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/bb0/bb0032aa8b422968ebadb01353cdd608.jpg",
+    "note": "Sega Genesis"
+  },
+  {
+    "id": 84,
+    "title": "Sonic & Knuckles",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/f61/f61cc8e0bce08615d90918e428aa5dc9.jpg",
+    "note": "Sega Genesis"
+  },
+  {
+    "id": 85,
+    "title": "Devil May Cry",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/c98/c980484ebd10882788fc5e8fbabefbef.jpg",
+    "note": ""
+  },
+  {
+    "id": 86,
+    "title": "Devil May Cry 2",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/f68/f68ff2380793ac8e20e15b211c5d0201.jpg",
+    "note": ""
+  },
+  {
+    "id": 87,
+    "title": "Devil May Cry 3: Dante's Awakening",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/912/9128672600b6f23f28c438fc4963e042.jpg",
+    "note": ""
+  },
+  {
+    "id": 88,
+    "title": "Devil May Cry 4",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/566/566f53f43aa1bd28c63cf3a4d21440ee.jpg",
+    "note": ""
+  },
+  {
+    "id": 89,
+    "title": "DmC: Devil May Cry",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/295/295eb868c241e6ad32ac033b8e6a2ede.jpg",
+    "note": ""
+  },
+  {
+    "id": 90,
+    "title": "Devil May Cry 5",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/9fb/9fbf956a16249def7625ab5dc3d09515.jpg",
+    "note": ""
+  },
+  {
+    "id": 91,
+    "title": "MyVoiceZoo",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/819/819712102a4c7aaac031be71522476e7.jpg",
+    "note": "PC"
+  },
+  {
+    "id": 92,
+    "title": "S.C.A.T.: Special Cybernetic Attack Team",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/4bb/4bb6098b3203dc115e1379c24634eb08.jpg",
+    "note": "NES"
+  },
+  {
+    "id": 93,
+    "title": "Borderlands",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/c6b/c6bfece1daf8d06bc0a60632ac78e5bf.jpg",
+    "note": ""
+  },
+  {
+    "id": 94,
+    "title": "Borderlands 2",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/49c/49c3dfa4ce2f6f140cc4825868e858cb.jpg",
+    "note": ""
+  },
+  {
+    "id": 95,
+    "title": "Borderlands: The Pre-Sequel",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/530/5302dd22a190e664531236ca724e8726.jpg",
+    "note": ""
+  },
+  {
+    "id": 96,
+    "title": "Borderlands 3",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/9f1/9f1891779cb20f44de93cef33b067e50.jpg",
+    "note": ""
+  },
+  {
+    "id": 97,
+    "title": "Contra (NES)",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/352/352193b7e28b030ca879485f67515c75.jpg",
+    "note": "NES"
+  },
+  {
+    "id": 98,
+    "title": "Super C (Super Contra)",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/49f/49f87f5734ae632e67c5eac45b17b1b5.jpg",
+    "note": "NES"
+  },
+  {
+    "id": 99,
+    "title": "Contra Force",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/ecd/ecd19973dd34d7405bf28e4993178fd0.jpg",
+    "note": "NES"
+  },
+  {
+    "id": 100,
+    "title": "Contra: Hard Corps",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/fb5/fb5b00564eaa90bc0032188d15d2699f.jpg",
+    "note": "Sega"
+  },
+  {
+    "id": 101,
+    "title": "Contra: Shattered Soldier",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/300/3008cf386214cbf64742111b4954e62f.jpg",
+    "note": ""
+  },
+  {
+    "id": 102,
+    "title": "Ricochet Xtreme",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/d87/d8712bf07d396840542d5c458833bafe.jpg",
+    "note": "Арканоид Reflexive"
+  },
+  {
+    "id": 103,
+    "title": "Ricochet Lost Worlds",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/507/507333b9165d4b85df38e007afb5c704.jpg",
+    "note": "Арканоид Reflexive"
+  },
+  {
+    "id": 104,
+    "title": "Ricochet Infinity",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/2dc/2dcf5662da4240bbea60064bcaeecd46.jpg",
+    "note": "Арканоид Reflexive"
+  },
+  {
+    "id": 105,
+    "title": "In Verbis Virtus",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/18a/18a0d46f70a8574e10f1202d786495c3.jpg",
+    "note": ""
+  },
+  {
+    "id": 106,
+    "title": "Suck Up!",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/10b/10bd7d705c7ab56948d2e147a18df2cd.jpg",
+    "note": ""
+  },
+  {
+    "id": 107,
+    "title": "Max Payne",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/2f5/2f5eb72fe45540e93ac2726877551a20.jpg",
+    "note": ""
+  },
+  {
+    "id": 108,
+    "title": "Max Payne 2: The Fall of Max Payne",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/6fd/6fd971ffa72faa1758960d25ef6196bc.jpg",
+    "note": ""
+  },
+  {
+    "id": 109,
+    "title": "Max Payne 3",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/5bf/5bf88a28de96321c86561a65ee48e6c2.jpg",
+    "note": ""
+  },
+  {
+    "id": 110,
+    "title": "Pokémon HeartGold",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/a9b/a9b87910722fd2ce7d14d8f9a7fa4d5a.jpg",
+    "note": ""
+  },
+  {
+    "id": 111,
+    "title": "N++",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/6f9/6f9348edd93d9c25d6cc4ed2659703a6.jpg",
+    "note": ""
+  },
+  {
+    "id": 112,
+    "title": "FlipWitch - Forbidden SexHex",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/screenshots/138/138eb0140588963e7930fc0c1f1294fc.jpg",
+    "note": ""
+  },
+  {
+    "id": 113,
+    "title": "Ведьмак (The Witcher)",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/ee3/ee3e10193aafc3230ba1cae426967d10.jpg",
+    "note": ""
+  },
+  {
+    "id": 114,
+    "title": "Ведьмак 2: Убийцы королей",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/bba/bba9dff323894856be2b2638f2b8aed0.jpg",
+    "note": ""
+  },
+  {
+    "id": 115,
+    "title": "Ведьмак 3: Дикая Охота",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/618/618c2031a07bbff6b4f611f10b6bcdbc.jpg",
+    "note": "С DLC"
+  },
+  {
+    "id": 116,
+    "title": "The Legend of Zelda: The Minish Cap",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/25d/25d9592abbd02dccd67d83108ae79582.jpg",
+    "note": ""
+  },
+  {
+    "id": 117,
+    "title": "Shadow of the Colossus",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/6ac/6ac602e70c837ababdf025e997391d9c.jpg",
+    "note": ""
+  },
+  {
+    "id": 118,
+    "title": "XCOM 2",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/9bf/9bfac18ff678f41a4674250fa0e04a52.jpg",
+    "note": "Long War of the Chosen / Терминатор без смертей"
+  },
+  {
+    "id": 119,
+    "title": "Metro 2033 Redux",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/4fb/4fb548e4816c84d1d70f1a228fb167cc.jpg",
+    "note": ""
+  },
+  {
+    "id": 120,
+    "title": "Metro: Last Light Redux",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/7a4/7a45e4cdc5b07f316d49cf147b083b27.jpg",
+    "note": ""
+  },
+  {
+    "id": 121,
+    "title": "Metro Exodus",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/152/152e788b7504aa2753c86dae912fb34c.jpg",
+    "note": ""
+  },
+  {
+    "id": 122,
+    "title": "Divinity: Original Sin 2",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/424/424facd40f4eb1f2794fe4b4bb28a277.jpg",
+    "note": ""
+  },
+  {
+    "id": 123,
+    "title": "Dark Souls: Remastered",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/29c/29c6c21cc0c78cff6f45d23631cc82f4.jpg",
+    "note": ""
+  },
+  {
+    "id": 124,
+    "title": "Dark Souls II: Scholar of the First Sin",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/8fc/8fc59e74133fd8a8a436b7e2d0fb36c2.jpg",
+    "note": ""
+  },
+  {
+    "id": 125,
+    "title": "Dark Souls III",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/da1/da1b267764d77221f07a4386b6548e5a.jpg",
+    "note": ""
+  },
+  {
+    "id": 126,
+    "title": "DOOM (2016)",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/587/587588c64afbff80e6f444eb2e46f9da.jpg",
+    "note": ""
+  },
+  {
+    "id": 127,
+    "title": "DOOM Eternal",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/3ea/3ea3c9bbd940b6cb7f2139e42d3d443f.jpg",
+    "note": ""
+  },
+  {
+    "id": 128,
+    "title": "DOOM: The Dark Ages",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/018/01897340a06b9ed8e92ed1cc1b1eecb9.jpg",
+    "note": ""
+  },
+  {
+    "id": 129,
+    "title": "Darksiders",
+    "status": "В планах",
+    "poster_url": "https://media.rawg.io/media/resize/640/-/games/1f1/1f1888e1308959dfd3be4c144a81d19c.jpg",
     "note": ""
   }
 ]
