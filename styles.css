@@ -2666,3 +2666,116 @@ body.theme-copper .game-adm-fields input {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* RAWG Search inside Games Admin */
+.games-rawg-search-box {
+  background: rgba(234, 88, 12, 0.08);
+  border: 1px solid rgba(234, 88, 12, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.games-rawg-input-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.games-rawg-input-row input,
+.games-rawg-input-row select {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text-main);
+  font-size: 0.88rem;
+}
+
+.games-rawg-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.games-rawg-results:empty {
+  display: none;
+}
+
+.rawg-loading,
+.rawg-empty {
+  grid-column: 1 / -1;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 6px 2px;
+}
+
+.rawg-result-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.rawg-result-thumb {
+  width: 68px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.rawg-result-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.rawg-result-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rawg-result-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.theme-white .games-rawg-search-box,
+body.theme-copper .games-rawg-search-box {
+  background: #FFF7ED;
+  border-color: rgba(234, 88, 12, 0.35);
+}
+
+body.theme-white .games-rawg-input-row input,
+body.theme-copper .games-rawg-input-row input,
+body.theme-white .games-rawg-input-row select,
+body.theme-copper .games-rawg-input-row select {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  color: #111827;
+}
+
+body.theme-white .rawg-result-card,
+body.theme-copper .rawg-result-card {
+  background: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+  .games-rawg-input-row {
+    grid-template-columns: 1fr;
+  }
+}
