@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="./logo.png">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=4.1">
+  <link rel="stylesheet" href="./styles.css?v=4.2">
 </head>
 <body class="tma-body">
 
@@ -65,6 +65,11 @@
         <div class="games-tag">🟣 TWITCH STREAM WISHLIST</div>
         <h2 class="games-page-title">🎮 Игры на прохождение</h2>
         <p class="games-page-subtitle">Список игр, в которые я хочу поиграть на стримах, и что уже пройдено.</p>
+        <div class="games-header-actions">
+          <button type="button" id="btn-open-roulette" class="btn btn-primary btn-md">
+            🎲 Выбрать игру на стрим
+          </button>
+        </div>
       </div>
 
       <div class="games-stats-row">
@@ -104,6 +109,37 @@
     </div>
 
   </main>
+
+  <!-- Game Roulette Modal -->
+  <div class="modal" id="game-roulette-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="roulette-close-backdrop"></div>
+    <div class="modal-window roulette-modal-window">
+      <button class="modal-close-btn" id="roulette-close-x">&times;</button>
+      <div class="roulette-inner">
+        <div class="roulette-badge">🎲 РАНДОМАЙЗЕР ДЛЯ СТРИМА</div>
+        <h3 class="roulette-heading" id="roulette-heading">Крутим барабан...</h3>
+
+        <div class="roulette-reel-viewport" id="roulette-stage">
+          <div class="roulette-pointer-line">
+            <span class="pointer-arrow left">▶</span>
+            <span class="pointer-arrow right">◀</span>
+          </div>
+          <div class="roulette-reel-track" id="roulette-reel-track">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <div class="roulette-status-msg" id="roulette-status-msg"></div>
+
+        <div class="roulette-actions" id="roulette-actions">
+          <button type="button" id="btn-roulette-respin" class="btn btn-secondary btn-md">🎲 Перекрутить</button>
+          <button type="button" id="btn-roulette-accept" class="btn btn-primary btn-md" style="display: none;">
+            🎮 Играем! (В процессе + сохранить)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Games Admin Modal -->
   <div class="modal" id="games-admin-modal" aria-hidden="true">
@@ -176,6 +212,6 @@
   </footer>
 
   <!-- Games Logic -->
-  <script src="./games.js?v=4.1"></script>
+  <script src="./games.js?v=4.2"></script>
 </body>
 </html>
