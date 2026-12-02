@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Copper Dub — Вишлист игр для стримов</title>
+  
+  <!-- Telegram WebApp JS SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Google Fonts: Montserrat + Unbounded -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./logo.png">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./styles.css?v=4.0">
+</head>
+<body class="tma-body">
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="logo-area" id="header-logo" style="cursor: pointer;" title="Copper Dub">
+        <div class="logo-avatar-wrap">
+          <img src="./logo.png" alt="Copper Dub" class="logo-avatar-img">
+        </div>
+        <div>
+          <h1 class="logo-title">COPPER DUB</h1>
+          <p class="logo-subtitle">Вишлист игр для стримов</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="./index.html" class="btn btn-secondary btn-sm" title="Перейти в каталог аниме">
+          🎬 Аниме
+        </a>
+        <button id="theme-toggle-btn" class="btn btn-secondary btn-sm" title="Сменить тему оформления">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Белая тема</span>
+        </button>
+        <button id="btn-open-games-admin" class="btn btn-secondary btn-sm" style="display: none;" title="Управление списком игр">
+          ⚙️ Админка
+        </button>
+        <a href="https://t.me/gygdub" target="_blank" rel="noopener" class="btn btn-tg btn-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+          </svg>
+          Канал @gygdub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content games-main-content">
+
+    <!-- Compact Header Banner for Games Wishlist -->
+    <section class="games-header-card">
+      <div class="games-header-info">
+        <div class="games-tag">🟣 TWITCH STREAM WISHLIST</div>
+        <h2 class="games-page-title">🎮 Игры на прохождение</h2>
+        <p class="games-page-subtitle">Список игр, в которые я хочу поиграть на стримах, и что уже пройдено.</p>
+      </div>
+
+      <div class="games-stats-row">
+        <div class="games-stat-box">
+          <span class="games-stat-num" id="stat-games-total">0</span>
+          <span class="games-stat-label">Всего игр</span>
+        </div>
+        <div class="games-stat-box stat-done">
+          <span class="games-stat-num" id="stat-games-done">0</span>
+          <span class="games-stat-label">Пройдено</span>
+        </div>
+        <div class="games-stat-box stat-todo">
+          <span class="games-stat-num" id="stat-games-todo">0</span>
+          <span class="games-stat-label">В планах</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls / Filters / Search -->
+    <div class="catalog-controls">
+      <div class="filter-pills">
+        <button class="pill active" data-filter="Все">Все игры</button>
+        <button class="pill" data-filter="В планах">⏳ В планах</button>
+        <button class="pill" data-filter="Прохожу">🎮 Прохожу</button>
+        <button class="pill" data-filter="Пройдено">✅ Пройдено</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="games-search-input" placeholder="Поиск игры по названию..." autocomplete="off">
+        <span class="search-icon">🔍</span>
+      </div>
+    </div>
+
+    <!-- Games Grid -->
+    <div class="games-grid" id="games-grid">
+      <div class="loading-spinner">Загрузка вишлиста...</div>
+    </div>
+
+  </main>
+
+  <!-- Games Admin Modal -->
+  <div class="modal" id="games-admin-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="games-admin-close-backdrop"></div>
+    <div class="modal-window modal-admin games-modal-admin">
+      <button class="modal-close-btn" id="games-admin-close-x">&times;</button>
+      
+      <div class="admin-modal-inner">
+        <div class="admin-header">
+          <div>
+            <h3>🎮 Управление вишлистом игр</h3>
+            <p class="admin-sub">Быстрое добавление игр и переключение «Пройдено / В планах»</p>
+          </div>
+          <div class="admin-header-btns">
+            <input type="password" id="games-adm-gh-token" placeholder="GitHub токен (ghp_...)" title="Токен для публикации (сохраняется в вашем браузере)" style="padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.3); color: #fff; font-size: 0.8rem; width: 170px;">
+            <button id="btn-games-save-github" class="btn btn-primary btn-sm">💾 Опубликовать на GitHub</button>
+            <button type="button" id="btn-games-logout" class="btn btn-secondary btn-sm" title="Выйти из админки">🚪 Выйти</button>
+          </div>
+        </div>
+
+        <div class="games-admin-body">
+          <!-- Add new game form -->
+          <form id="games-add-form" class="games-add-form">
+            <div class="games-add-title">➕ Добавить новую игру в список</div>
+            <div class="games-add-grid">
+              <input type="text" id="new-game-title" placeholder="Название игры (например: Silent Hill 2)" required>
+              <input type="url" id="new-game-poster" placeholder="Ссылка на постер или страницу игры в Steam (store.steampowered.com/app/...)">
+              <select id="new-game-status">
+                <option value="В планах">⏳ В планах (не пройдено)</option>
+                <option value="Прохожу">🎮 Прохожу сейчас</option>
+                <option value="Пройдено">✅ Пройдено</option>
+              </select>
+              <input type="text" id="new-game-note" placeholder="Короткая заметка (необязательно)">
+              <button type="submit" class="btn btn-primary btn-sm">Добавить</button>
+            </div>
+            <div class="games-add-hint">💡 Совет: можно вставить обычную ссылку на картинку ИЛИ просто ссылку на игру в Steam — постер подтянется сам!</div>
+          </form>
+
+          <!-- Existing games table/list -->
+          <div class="games-admin-list" id="games-admin-list">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© 2026 <b id="footer-brand" style="cursor: pointer;" title="Copper Dub">Copper Dub</b>. Вишлист игр для стримов на Twitch.</p>
+      <p class="footer-tg-link">Официальный Telegram-канал: <a href="https://t.me/gygdub" target="_blank">@gygdub</a></p>
+    </div>
+  </footer>
+
+  <!-- Games Logic -->
+  <script src="./games.js?v=4.0"></script>
+</body>
+</html>
